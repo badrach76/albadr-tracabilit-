@@ -13,7 +13,7 @@
 <body>
 <header class="topbar">
   <div class="brand">
-    <img src="logo.png" alt="شعار البدر">
+    <img src="assets/logo.png" alt="شعار البدر">
     <div><strong>البدر</strong><small>تدبير المخزون والإنتاج</small></div>
   </div>
   <div class="top-actions">
@@ -33,10 +33,14 @@
   <section id="dashboard" class="page active">
     <div class="page-head"><div><h1>لوحة القيادة</h1><p>ملخص وضع المخزون والإنتاج والتسليم</p></div><span id="todayLabel" class="date-pill"></span></div>
     <div class="stats">
-      <article class="stat"><span>الزيتون غير المطحون</span><b id="sOlives">0</b><small>كيلوغرام</small></article>
-      <article class="stat"><span>الزيتون المطحون بانتظار الاستخراج</span><b id="sMilled">0</b><small>كيلوغرام</small></article>
-      <article class="stat"><span>الزيت المخزن المتبقي</span><b id="sOil">0</b><small>لتر</small></article>
-      <article class="stat"><span>إجمالي الزيت المسلم</span><b id="sDelivered">0</b><small>لتر</small></article>
+      <article class="stat"><span>حصص الزيتون غير المطحونة</span><b id="sOlives">0</b><small>عدد الحصص</small></article>
+      <article class="stat"><span>حصص الزيتون المطحونة بانتظار الاستخراج</span><b id="sMilled">0</b><small>عدد الحصص</small></article>
+      <article class="stat"><span>حصص زيت الزبائن المتبقي بالمخزون</span><b id="sOil">0</b><small>عدد الحصص</small></article>
+      <article class="stat"><span>حصص سبق تسليم زيت منها</span><b id="sDelivered">0</b><small>عدد الحصص، ولو كان التسليم جزئياً</small></article>
+    </div>
+    <div class="stats">
+      <article class="stat"><span>زيت المعصرة المتوفر للبيع</span><b id="sMillOil">0</b><small>لتر</small></article>
+      <article class="stat"><span>عمليات بيع زيت المعصرة</span><b id="sMillSales">0</b><small>عملية بيع</small></article>
     </div>
     <div class="grid-two">
       <article class="panel"><div class="panel-head"><h2>آخر العمليات</h2><button class="link" data-go="operations">عرض الكل</button></div><div id="recentOps" class="table-wrap"></div></article>
@@ -47,7 +51,7 @@
 
   <section id="lots" class="page">
     <div class="page-head"><div><h1>الحصص والمخزون</h1><p>تتبع كل حصة منذ استقبال الزيتون إلى تسليم الزيت</p></div><button class="btn primary" id="newLotBtn">＋ إضافة حصة</button></div>
-    <div class="filters"><input id="lotSearch" placeholder="ابحث برقم الحصة أو اسم صاحبها"><select id="lotFilter"><option value="all">كل الحصص</option><option value="olive">لديها زيتون غير مطحون</option><option value="milled">لديها زيتون مطحون</option><option value="oil">لديها زيت مخزن</option><option value="done">مكتملة</option></select></div>
+    <div class="filters"><input id="lotSearch" placeholder="ابحث برقم الحصة أو اسم صاحبها"><select id="lotFilter"><option value="all">كل الحصص</option><option value="olive">لديها زيتون غير مطحون</option><option value="milled">لديها زيتون مطحون</option><option value="oil">لديها زيت مخزن</option><option value="delivered">سبق تسليم زيت منها</option><option value="done">مكتملة</option></select></div>
     <div id="lotsTable" class="table-wrap"></div>
   </section>
 
@@ -57,9 +61,11 @@
       <button class="op-card" data-op="receive"><span>＋</span><b>استقبال الزيتون</b><small>فتح حصة جديدة</small></button>
       <button class="op-card" data-op="mill"><span>⚙</span><b>طحن الزيتون</b><small>خصم الوزن المطحون</small></button>
       <button class="op-card" data-op="extract"><span>◉</span><b>استخراج الزيت</b><small>تسجيل اللترات والخزان</small></button>
-      <button class="op-card" data-op="deliver"><span>⇧</span><b>تسليم الزيت</b><small>تحديث رصيد صاحب الحصة</small></button>
+      <button class="op-card" data-op="deliver"><span>⇧</span><b>تسليم زيت الزبائن</b><small>تسليم كلي أو جزئي من حصة الزبون</small></button>
+      <button class="op-card" data-op="mill_stock_in"><span>＋</span><b>إضافة زيت المعصرة</b><small>إدخال كمية إلى مخزون زيت المعصرة</small></button>
+      <button class="op-card" data-op="mill_sale"><span>د.م</span><b>بيع زيت المعصرة</b><small>بيع كلي أو جزئي وخصم الكمية</small></button>
     </div>
-    <article class="panel"><div class="panel-head"><h2>سجل العمليات</h2><span class="muted">يمكن تعديل العملية أو حذفها</span></div><div id="operationsTable" class="table-wrap"></div></article>
+    <article class="panel"><div class="panel-head"><h2>سجل العمليات والتسليمات والمبيعات</h2><span class="muted">يمكن تعديل العملية أو حذفها</span></div><div id="operationsTable" class="table-wrap"></div></article>
   </section>
 
   <section id="customers" class="page">
