@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#174b32">
+  <meta name="description" content="نظام تدبير مخزون وإنتاج وحدة إنتاج زيت الزيتون البدر">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+  <title>البدر | تدبير المخزون والإنتاج</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/logo.png" alt="شعار البدر">
+    <div><strong>البدر</strong><small>تدبير المخزون والإنتاج</small></div>
+  </div>
+  <div class="top-actions">
+    <span id="connection" class="status">● يعمل محلياً</span>
+    <button class="btn ghost" id="backupBtn">نسخة احتياطية</button>
+  </div>
+</header>
+<nav class="nav" id="nav">
+  <button class="active" data-page="dashboard">لوحة القيادة</button>
+  <button data-page="lots">الحصص والمخزون</button>
+  <button data-page="operations">تسجيل العمليات</button>
+  <button data-page="customers">أصحاب الحصص</button>
+  <button data-page="reports">التقارير</button>
+  <button data-page="settings">الإعدادات والنسخ</button>
+</nav>
+<main>
+  <section id="dashboard" class="page active">
+    <div class="page-head"><div><h1>لوحة القيادة</h1><p>ملخص وضع المخزون والإنتاج والتسليم</p></div><span id="todayLabel" class="date-pill"></span></div>
+    <div class="stats">
+      <article class="stat"><span>الزيتون غير المطحون</span><b id="sOlives">0</b><small>كيلوغرام</small></article>
+      <article class="stat"><span>الزيتون المطحون بانتظار الاستخراج</span><b id="sMilled">0</b><small>كيلوغرام</small></article>
+      <article class="stat"><span>الزيت المخزن المتبقي</span><b id="sOil">0</b><small>لتر</small></article>
+      <article class="stat"><span>إجمالي الزيت المسلم</span><b id="sDelivered">0</b><small>لتر</small></article>
+    </div>
+    <div class="grid-two">
+      <article class="panel"><div class="panel-head"><h2>آخر العمليات</h2><button class="link" data-go="operations">عرض الكل</button></div><div id="recentOps" class="table-wrap"></div></article>
+      <article class="panel"><div class="panel-head"><h2>تنبيهات المخزون</h2></div><div id="alerts" class="alerts"></div></article>
+    </div>
+    <article class="panel"><div class="panel-head"><h2>ملخص الحصص</h2><button class="btn primary" data-go="lots">إضافة حصة جديدة</button></div><div id="dashboardLots" class="table-wrap"></div></article>
+  </section>
+
+  <section id="lots" class="page">
+    <div class="page-head"><div><h1>الحصص والمخزون</h1><p>تتبع كل حصة منذ استقبال الزيتون إلى تسليم الزيت</p></div><button class="btn primary" id="newLotBtn">＋ إضافة حصة</button></div>
+    <div class="filters"><input id="lotSearch" placeholder="ابحث برقم الحصة أو اسم صاحبها"><select id="lotFilter"><option value="all">كل الحصص</option><option value="olive">لديها زيتون غير مطحون</option><option value="milled">لديها زيتون مطحون</option><option value="oil">لديها زيت مخزن</option><option value="done">مكتملة</option></select></div>
+    <div id="lotsTable" class="table-wrap"></div>
+  </section>
+
+  <section id="operations" class="page">
+    <div class="page-head"><div><h1>تسجيل العمليات</h1><p>تسجيل الاستقبال والطحن واستخراج الزيت والتسليم</p></div></div>
+    <div class="operation-cards">
+      <button class="op-card" data-op="receive"><span>＋</span><b>استقبال الزيتون</b><small>فتح حصة جديدة</small></button>
+      <button class="op-card" data-op="mill"><span>⚙</span><b>طحن الزيتون</b><small>خصم الوزن المطحون</small></button>
+      <button class="op-card" data-op="extract"><span>◉</span><b>استخراج الزيت</b><small>تسجيل اللترات والخزان</small></button>
+      <button class="op-card" data-op="deliver"><span>⇧</span><b>تسليم الزيت</b><small>تحديث رصيد صاحب الحصة</small></button>
+    </div>
+    <article class="panel"><div class="panel-head"><h2>سجل العمليات</h2><span class="muted">يمكن تعديل العملية أو حذفها</span></div><div id="operationsTable" class="table-wrap"></div></article>
+  </section>
+
+  <section id="customers" class="page">
+    <div class="page-head"><div><h1>أصحاب الحصص</h1><p>قاعدة بيانات الزبائن وأرصدتهم الإجمالية</p></div><button class="btn primary" id="newCustomerBtn">＋ إضافة صاحب حصة</button></div>
+    <div class="filters"><input id="customerSearch" placeholder="البحث بالاسم أو الهاتف"></div>
+    <div id="customersTable" class="table-wrap"></div>
+  </section>
+
+  <section id="reports" class="page">
+    <div class="page-head"><div><h1>التقارير</h1><p>تقارير الطحن والإنتاج والتسليم حسب الفترة</p></div><button class="btn" id="printReportBtn">طباعة التقرير</button></div>
+    <article class="panel">
+      <div class="report-filters"><label>من تاريخ<input type="date" id="fromDate"></label><label>إلى تاريخ<input type="date" id="toDate"></label><button class="btn primary" id="runReport">عرض التقرير</button></div>
+      <div id="reportSummary" class="stats compact"></div>
+      <div id="reportTable" class="table-wrap"></div>
+    </article>
+    <article class="panel"><div class="panel-head"><h2>كشف صاحب حصة</h2></div>
+      <div class="filters"><select id="statementCustomer"></select><button class="btn" id="customerStatementBtn">عرض الكشف</button></div>
+      <div id="customerStatement" class="table-wrap"></div>
+    </article>
+  </section>
+
+  <section id="settings" class="page">
+    <div class="page-head"><div><h1>الإعدادات والنسخ الاحتياطي</h1><p>البيانات محفوظة محلياً على هذا الجهاز والمتصفح</p></div></div>
+    <article class="panel">
+      <h2>بيانات الوحدة</h2>
+      <div class="form-grid"><label>اسم الوحدة<input id="millName" value="وحدة إنتاج زيت الزيتون البدر"></label><label>الموسم<input id="season" value="2026-2027"></label><label>العملة<input id="currency" value="درهم مغربي"></label></div>
+      <button class="btn primary" id="saveSettings">حفظ الإعدادات</button>
+    </article>
+    <article class="panel">
+      <h2>حماية البيانات</h2>
+      <p>يعمل التطبيق دون اتصال بالإنترنت. احتفظ بنسخة احتياطية دورية، خصوصاً قبل تغيير الهاتف أو المتصفح أو مسح بيانات التصفح.</p>
+      <div class="button-row"><button class="btn primary" id="exportBtn">تنزيل نسخة احتياطية JSON</button><label class="btn file-btn">استيراد نسخة احتياطية<input type="file" id="importFile" accept=".json,application/json"></label><button class="btn" id="csvBtn">تصدير الحصص Excel/CSV</button></div>
+      <p class="warning">تنبيه: التخزين محلي في هذا الجهاز فقط، ولا تتم مزامنة البيانات تلقائياً بين هاتفين أو حاسوبين. لا تحذف بيانات المتصفح قبل تصدير نسخة احتياطية.</p>
+      <div class="button-row"><button class="btn danger" id="clearBtn">مسح جميع البيانات</button></div>
+    </article>
+    <article class="panel"><h2>حالة التطبيق</h2><p id="appStatus">جاهز للعمل محلياً.</p><p class="muted">للتثبيت كتطبيق على الهاتف: افتح رابط التطبيق بعد رفعه إلى استضافة آمنة مرة واحدة، ثم اختر «إضافة إلى الشاشة الرئيسية». بعد تحميل التطبيق يمكنه العمل دون إنترنت.</p></article>
+  </section>
+</main>
+
+<dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><h2 id="modalTitle">إضافة</h2><button class="x" value="cancel" aria-label="إغلاق">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn" value="cancel">إلغاء</button><button class="btn primary" id="modalSave" value="default">حفظ</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<footer>البدر · نظام تدبير المخزون والإنتاج · يعمل محلياً دون اتصال</footer>
+<script src="app.js"></script>
+</body>
+</html>

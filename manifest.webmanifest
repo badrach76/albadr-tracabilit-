@@ -1,0 +1,11 @@
+{
+  "name": "البدر - تدبير المخزون والإنتاج",
+  "short_name": "البدر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7f4",
+  "theme_color": "#174b32",
+  "icons": [{"src":"assets/logo.png","sizes":"any","type":"image/png","purpose":"any"}]
+}
